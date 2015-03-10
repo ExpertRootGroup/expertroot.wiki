@@ -1,1 +1,0 @@
-Expert root installation procedure. 
