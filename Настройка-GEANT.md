@@ -39,3 +39,22 @@ run->SetName("TGeant3");
   gMC->SetCut("TOFMAX",tofmax); /**time of flight cut in seconds*/
 ```
 
+## Настройка GEANT4
+1) В макросе симуляции macro/detector_sim.C :
+```
+FairRunSim* run = new FairRunSim();
+run->SetName("TGeant4");
+```
+
+2)В макросе gconfig/g4Config.C отследить строку:
+
+```
+TG4RunConfiguration* runConfiguration 
+             = new TG4RunConfiguration("geomRoot", "QGSP_BERT_HP", "specialCuts");
+```
+QGSP_BERT_HP - текущий physic list;
+specialCuts - использовать VMC каты;
+
+3)В макросе gconfig/SetCuts.C ввести каты как в GEANT3. При такой конфигурации на VMC процессы GEANT не обратит внимание.
+ 
+
