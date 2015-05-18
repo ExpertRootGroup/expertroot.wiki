@@ -1,12 +1,12 @@
 ## Настройка GEANT3
 1) В макросе симуляции macro/detector_sim.C :
-`
+```
 FairRunSim* run = new FairRunSim();
 run->SetName("TGeant3");
-`
+```
 2) В макросе gconfig/SetCuts.C
 Установить процессы- 
-'
+```
   gMC->SetProcess("PAIR",1); /** pair production*/
   gMC->SetProcess("COMP",1); /**Compton scattering*/
   gMC->SetProcess("PHOT",1); /** photo electric effect */
@@ -19,8 +19,9 @@ run->SetName("TGeant3");
   gMC->SetProcess("DCAY",1); /**decay*/
   gMC->SetProcess("LOSS",2); /**energy loss*/
   gMC->SetProcess("MULS",1); /**multiple scattering*/
-'
+```
 Установить каты:
+```
   Double_t cut1 = 1.0E-6;  //[GeV]
   Double_t cut2 = 1.0E-6;  //[GeV]
   Double_t tofmax = 1.E10; //[ns]
@@ -36,5 +37,5 @@ run->SetName("TGeant3");
   gMC->SetCut("DCUTM",cut2);    /** delta-rays by muons (GeV)*/
   gMC->SetCut("PPCUTM",cut2);   /** direct pair production by muons (GeV)*/
   gMC->SetCut("TOFMAX",tofmax); /**time of flight cut in seconds*/
-'
+```
 
