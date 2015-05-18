@@ -22,6 +22,7 @@ export SIMPATH=~/fair_install/FairSoftInst
 
 cd ~/fair_install
 git clone -b BRANCH_NAME https://github.com/FairRootGroup/FairRoot.git
+git checkout BRANCH_NAME #for some git versions
 cd FairRoot
 mkdir build
 cd build
